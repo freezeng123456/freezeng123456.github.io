@@ -133,7 +133,7 @@ Python 复现项目现在提供 `schematics`、`section2`、`section3` 和 `sect
 
 跨实验摘要见 [[assets/pint/data/paper_validation_summary.json\|paper_validation_summary.json]]。
 
-24 份上游 MATLAB 脚本已经全部移植，原来只有文字描述的实验也按正文重建。完整审计不能省略两个缺口：Figure 3.14 在 $\nu=0.02$ 时的 NKA 曲线未匹配；Table 4.1 属于另一套三维并行代码的历史超算测量，只能引用。详见 [[computational-mathematics/knowledge-notes/time-parallelization/reproduction-audit-2026-08-24|ActaPinT-Python 全文实验复现审计]]。
+[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-audit-2026-08-24|8 月复现审计]]核对了 24 份上游 MATLAB 脚本的移植情况。11 月的[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA 对照与 MPI 计时]]记录了两个后续结果。图 3.14 的大幅加速在同初值下仍未复现。表 4.1 的三维问题已有独立实现和双节点测量，实测范围到 16 个进程为止。
 
 ## 本站复现：正式运行流程
 

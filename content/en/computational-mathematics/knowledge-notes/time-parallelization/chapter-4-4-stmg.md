@@ -285,6 +285,9 @@ With trapezoidal time integration, the heat row, group (a), uses 3, 5, and 10 sw
 
 The table is taken from Gander and Neumüller (2016). Weak scaling grows from 1 core, 2 time steps, and 59,768 degrees of freedom to 262,144 cores, 524,288 steps, and 15,667,822,592 degrees of freedom. The iteration count remains seven and wall time stays near 28.8–30.0 seconds. The reference column, classical time stepping with the best possible parallelization in space only, grows from 19.0 to 4,988,060 seconds. There are two strong-scaling blocks: 512 time steps with 15,300,608 degrees of freedom drops from 7,635.2 to 30.0 seconds, and 524,288 time steps with 15,667,822,592 degrees of freedom drops from 15,205.9 to 30.0 seconds. The result combines space–time concurrency with a grid-independent cycle count.
 
+> [!note] Independent timing at the same problem size
+> The [[en/computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA controls and MPI timings]] report 29.108 seconds on 16 ranks for 512 slabs. The different hardware, implementation and rank count preclude inferring the scaling efficiency in the original table from this measurement.
+
 ### Nonlinear system and FAS
 
 Consider

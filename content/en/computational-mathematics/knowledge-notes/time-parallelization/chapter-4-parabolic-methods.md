@@ -237,6 +237,8 @@ Table 4.1 reports modern STMG on a three-dimensional heat equation. In weak scal
 
 For strong scaling, a problem with 512 time steps and 15,300,608 unknowns falls from 7,635.2 seconds on one core to 30.0 seconds on 256 cores. A larger case with 524,288 time steps falls from 15,205.9 seconds on 512 cores to 30.0 seconds on 262,144 cores. These data come from the three-dimensional implementation cited by the paper and demonstrate the weak- and strong-scaling potential of STMG for parabolic systems.
 
+The [[en/computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-10|3D discretization baseline]] checks the mesh and cycle count. The [[en/computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA controls and MPI timings]] include a separate two-node implementation.
+
 ### Nonlinear FAS-STMG
 
 For $\boldsymbol u'=\boldsymbol f(\boldsymbol u)$, the $\theta$ method gives

@@ -33,8 +33,10 @@ tags:
 | Sections 4.1–4.6   | 第四章   | **段落级完成**：四组精读页覆盖 (4.1)–(4.44)、Theorems 4.1–4.9、Figures 4.1–4.22 和 Table 4.1 |
 | Section 5          | 第五章   | **段落级完成**：覆盖论文结论，并将统一视角、GPU 分析和实验清单明确标为本站补充               |
 
-> [!warning] 实现覆盖不等于无例外复现
-> 2026-08-24 的 [[computational-mathematics/knowledge-notes/time-parallelization/reproduction-audit-2026-08-24|全文实验复现审计]]确认：45 张编号图全部已有生成器或计算式重绘，3 张表中 2 张可本地计算；但 Figure 3.14 的两条 NKA 曲线仍未匹配，Table 4.1 只是引用的外部超算结果，而且当前开放依赖安装有两个数值容差测试失败。专题的“段落级完成”描述网页对论文内容的覆盖，不应误读为每项数值和工程环境都已无差异复现。
+> [!info] 复现实验进展
+> 11 月 11 日的[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA 对照与 MPI 计时]]给出了 64 条迭代轨迹和两节点强弱扩展结果。固定 512 个时间片，16 进程 STMG 比单进程 STMG 快 15.35 倍，比顺序时间推进快 7.29 倍。两种算法共用迭代初值后，图 3.14 中的大幅加速仍未复现。
+>
+> 离散与独立求解器见 11 月 10 日的[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-10|三维离散基线]]。原有 45 张图的覆盖情况与历史测试结果见[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-audit-2026-08-24|8 月复现审计]]。
 
 ## 方法图谱
 
@@ -68,12 +70,12 @@ T_{\mathrm{parallel}}
 \approx K(C_G+C_F/P)+C_{\mathrm{comm}}+C_{\mathrm{setup}},
 $$
 
-其中 $K$ 是迭代次数，$C_G$ 和 $C_F$ 分别是粗、细传播成本，$P$ 是时间并发度。本专题的数值实验测量算法收敛性，不测量端到端并行加速比。
+其中 $K$ 是迭代次数，$C_G$ 和 $C_F$ 分别是粗、细传播成本，$P$ 是时间并发度。早期分章实验测量收敛性；2026-11-11 的 MPI 扩展实验进一步记录包含通信的求解墙钟时间，并将 setup 单独列出。
 
 > [!note] 数值来源
 > 页面中的原论文图表直接取自论文 PDF，并保留原坐标与面板。标为“本站复现”的实验于 2026 年 7 月 31 日在新的实验服务器上由 Python 项目重新生成。初始正式结果使用 SciPy CPU 路径；随后加入 CuPy/T4 混合后端，将独立 Burgers 细传播批量放到 GPU。早期 `paper_validation` 内 Figure 4.5 的停止迭代保持一致，组合验证套件由 263.57 秒降至 67.92 秒；它使用的 Burgers 通量和当前全文 `section4` 入口不同，也不是四个全文分组的总墙钟。
 >
-> 上述 T4 数字是 2026-07-31 的已归档单 GPU 记录；其范围和当前依赖漂移见 [[computational-mathematics/knowledge-notes/time-parallelization/reproduction-audit-2026-08-24|复现审计]]。
+> 上述 T4 数字是 2026-07-31 的已归档单 GPU 记录；其范围和当时的依赖版本差异见 [[computational-mathematics/knowledge-notes/time-parallelization/reproduction-audit-2026-08-24|复现审计]]。
 
 ## 第一手资料
 

@@ -600,7 +600,10 @@ $\Delta X=1/20$ 的粗模型得到。
 
 ![原论文 Figure 3.14：平均 Jacobian 与 NKA 准 Newton 的 Burgers 收敛比较](assets/papers/time-parallelization/source-figures/figure-3-14.svg)
 
-两幅图分别对应两种黏性，并比较 $T=0.7$ 和 $T=1.3$。NKA 在所有设置下更快，长窗口 $T=1.3$ 的收益最明显。
+论文图中的两种黏性分别对应一个面板。原图显示 NKA 在两个时间区间都收敛得更快，$T=1.3$ 时改善最明显。
+
+> [!note] 同初值对照
+> 在固定平均 Jacobian 时，式 (3.48) 给出 Frobenius 内积下的投影系数。它最小化矩阵拟合误差，不能保证减少迭代次数。在 $\nu=0.02$、$T=1.3$ 时，两种方法从同一个均匀随机向量出发都用了 14 次迭代，改用相同的粗网格轨迹都用了 10 次。见[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA 对照与 MPI 计时]]。
 
 ## 公式与图表覆盖核对
 

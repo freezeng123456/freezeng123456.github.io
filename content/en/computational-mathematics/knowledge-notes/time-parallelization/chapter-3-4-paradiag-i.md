@@ -571,7 +571,10 @@ Computing every $\phi_n$ on the fine grid is expensive. The paper therefore prop
 
 ![Original Figure 3.14: convergence of average-Jacobian and nearest-Kronecker quasi-Newton iterations for Burgers' equation](assets/papers/time-parallelization/source-figures/figure-3-14.svg)
 
-The two panels use different viscosities and compare $T=0.7$ with $T=1.3$. The nearest Kronecker approximation is faster in every case, with its clearest gain on the long window.
+The paper shows one panel per viscosity. In the published curves, NKA converges faster on both horizons, with the largest gain at $T=1.3$.
+
+> [!note] Matched starts
+> With the average Jacobian fixed, equation (3.48) gives the Frobenius projection coefficient. Minimizing the matrix approximation error need not reduce the iteration count. At $\nu=0.02$ and $T=1.3$, both methods took 14 iterations from the same uniform random vector and 10 from the same coarse trajectory. See the [[en/computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA controls and MPI timings]].
 
 ## Equation-and-figure audit
 

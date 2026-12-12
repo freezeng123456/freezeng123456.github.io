@@ -11,6 +11,9 @@ tags:
 
 This page audits commit [`9bf1293`](https://github.com/freezeng123456/ActaPinT-Python/commit/9bf12930a5fbd0403abf8a436c511a90de4025fd) of [ActaPinT-Python](https://github.com/freezeng123456/ActaPinT-Python), against M. J. Gander, S.-L. Wu, and T. Zhou, _Time Parallelization for Hyperbolic and Parabolic Problems_, and the 24 MATLAB scripts pinned at upstream commit `68431b7`. It distinguishes the existence of an entry point, successful artifact generation, quantitative agreement with the paper, and parallel-performance evidence.
 
+> [!info] This audit records the August 24, 2026 revision.
+> The later [[en/computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-10|3D discretization baseline]] documents two test corrections. The [[en/computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA controls and MPI timings]] report matched starting vectors and measurements on one to sixteen ranks.
+
 > [!summary] Verdict
 > The project supplies a numerical generator or computed redraw for all 45 numbered figures and local computations for two of the three tables. All 24 upstream MATLAB scripts have been ported. Its **implementation coverage is therefore close to whole-article complete**, but “every experiment has been reproduced” is too strong: the nearest-Kronecker curves of Figure 3.14 at $\nu=0.02$ remain unmatched, Table 4.1 is a 262,144-core result from a different three-dimensional parallel implementation and is only quoted, and a clean installation with the current unlocked dependency range fails two numerical-tolerance tests.
 

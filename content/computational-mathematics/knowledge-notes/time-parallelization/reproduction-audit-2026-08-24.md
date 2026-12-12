@@ -12,6 +12,9 @@ tags:
 本页审计 [ActaPinT-Python](https://github.com/freezeng123456/ActaPinT-Python) 的提交
 [`9bf1293`](https://github.com/freezeng123456/ActaPinT-Python/commit/9bf12930a5fbd0403abf8a436c511a90de4025fd)，对应论文 M. J. Gander、S.-L. Wu 与 T. Zhou，_Time Parallelization for Hyperbolic and Parabolic Problems_，以及固定在上游提交 `68431b7` 的 24 份 MATLAB 脚本。审计把“有入口”“能够运行”“与论文数值吻合”和“具备并行性能证据”分开判断。
 
+> [!info] 此页保留 2026 年 8 月 24 日的审计结论。
+> 后续的[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-10|三维离散基线]]记录了两项测试修正，[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA 对照与 MPI 计时]]补充了同初值比较与 1 至 16 进程的实测结果。
+
 > [!summary] 结论
 > 项目已经为论文 45 张编号图全部提供数值生成器或计算式重绘，并为 3 张表中的 2 张提供本地计算；24 份上游 MATLAB 脚本也都已经移植。因此它的**实现覆盖接近全文完整**。但不能无条件写成“论文所有实验均已复现”：Figure 3.14 在 $\nu=0.02$ 时的 nearest-Kronecker 两条加速曲线仍未匹配，Table 4.1 是引用自另一套三维并行实现的 262,144 核历史结果，当前仓库只能转录；此外，当前未锁定依赖的干净安装有两个数值容差测试失败。
 

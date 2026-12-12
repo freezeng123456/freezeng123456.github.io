@@ -3925,6 +3925,56 @@ function lowRankDynamics(lang) {
   })
 }
 
+function stmgSolveTimes(lang) {
+  const zh = lang === "zh"
+  // Median seconds from ActaPinT-Python@8e18597, docs/data/reproduction-2026-11-11:
+  // scaling-summary.json (two_node_allocation.strong) and scnet-sequential/steps-512.json.
+  const sequential = 212.18
+  const times = [446.911, 216.078, 106.017, 55.253, 29.108]
+  const x = (seconds) => 128 + (seconds / 450) * 516
+  const marker = x(sequential)
+  const label = (left, y, text, fill, anchor = "start", size = 21) =>
+    textBlock(left, y, [text], { size, anchor, fill, weight: 650 })
+  const rows = times.map((time, i) => {
+    const y = 243 + i * 55
+    const color = time < sequential ? C.teal : C.blue
+    return [
+      label(101, y + 7, String(2 ** i), C.ink, "end"),
+      `<rect x="128" y="${y - 13}" width="${x(time) - 128}" height="26" rx="5" fill="${color}"/>`,
+      label(773, y + 7, time.toFixed(3), color, "end", 22),
+    ].join("")
+  })
+  return frame({
+    width: 828,
+    height: 557,
+    kicker: "STMG  /  512",
+    title: zh ? "从 4 个进程起，实测耗时低于顺序推进" : "Four ranks beat sequential time stepping",
+    subtitle: zh
+      ? "固定 512 个时间片，取三次求解的中位数，含通信，另计初始化。"
+      : "512 slabs · Median of three solves · Communication included · Setup excluded",
+    body: [
+      label(101, 199, zh ? "进程数" : "Ranks", C.muted, "end", 18),
+      label(773, 199, zh ? "耗时（秒）" : "Time (s)", C.muted, "end", 18),
+      label(
+        marker,
+        199,
+        zh ? "顺序推进  212.180 秒" : "Sequential  212.180 s",
+        C.ink,
+        "middle",
+        20,
+      ),
+      ...rows,
+      ...[C.white, C.ink].map(
+        (color, i) =>
+          `<path d="M${marker} 214 V493" stroke="${color}" stroke-width="${i ? 2 : 6}" stroke-dasharray="${i ? "6 5" : "none"}"/>`,
+      ),
+      label(128, 524, zh ? "0 秒" : "0 s", C.muted, "middle", 17),
+      label(marker, 524, "212.180", C.ink, "middle", 17),
+      label(x(450), 524, zh ? "450 秒" : "450 s", C.muted, "middle", 17),
+    ].join("\n"),
+  })
+}
+
 const diagrams = [
   ["ml-inference", "serving-loop", servingLoop],
   ["ml-inference", "paged-kv-cache", pagedKv],
@@ -3948,6 +3998,7 @@ const diagrams = [
   ["pint", "paraexp-decomposition", paraExpDecomposition],
   ["pint", "paradiag-three-stage", paraDiagStages],
   ["pint", "parabolic-multilevel-map", parabolicMultilevelMap],
+  ["pint", "stmg-solve-times", stmgSolveTimes],
   ["long-sequence-recommendation", "design-space", longSequenceDesignSpace],
   ["long-sequence-recommendation", "hybrid-memory", longSequenceHybridMemory],
   ["long-sequence-recommendation", "decision-framework", longSequenceDecisionFramework],

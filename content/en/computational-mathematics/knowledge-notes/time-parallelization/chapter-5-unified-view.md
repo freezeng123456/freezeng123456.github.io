@@ -125,7 +125,7 @@ The Python project now provides four whole-article group entries: `schematics`, 
 
 The cross-experiment summary is [[assets/pint/data/paper_validation_summary.json\|paper_validation_summary.json]].
 
-All 24 upstream MATLAB scripts have now been ported, and experiments described only in the paper text have also been reconstructed. Two gaps must remain explicit in any completeness claim: the Figure 3.14 NKA curves at $\nu=0.02$ are unmatched, and Table 4.1 is a historical supercomputer measurement from a different three-dimensional parallel code and can only be quoted. See the [[en/computational-mathematics/knowledge-notes/time-parallelization/reproduction-audit-2026-08-24|ActaPinT-Python whole-article reproduction audit]].
+The [[en/computational-mathematics/knowledge-notes/time-parallelization/reproduction-audit-2026-08-24|August reproduction audit]] covers all 24 upstream MATLAB ports. The November [[en/computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA controls and MPI timings]] document two follow-ups. The large gain in Figure 3.14 remains unmatched with equal initial iterates. The three-dimensional problem in Table 4.1 now has an independent implementation with two-node measurements up to 16 ranks.
 
 ## Site reproduction: formal run workflow
 

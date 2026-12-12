@@ -249,6 +249,8 @@ Table 4.1 汇总三维热方程上的现代 STMG 数据。弱扩展中，核心�
 Gander 与 Neumüller（2016）的三维实现，展示了 STMG 在抛物问题上的
 弱、强扩展潜力。
 
+本站的[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-10|三维离散基线]]核对了原文的空间网格与迭代次数。独立实现的双节点测量见[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA 对照与 MPI 计时]]。
+
 ### 非线性 FAS-STMG
 
 非线性半离散系统 $\boldsymbol u'=\boldsymbol f(\boldsymbol u)$ 经过 $\theta$ 方法后形成

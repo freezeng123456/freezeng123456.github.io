@@ -376,7 +376,7 @@ ADE 的 3 次和 13 次与 Figure 3.15(c,d) 一致。波动实验使用论文的
 | ParaDiag-I  | 时间离散、$N_t$、特征向量条件数     | 直接并发规模         | 截断与舍入误差冲突                  |
 | ParaDiag-II | $\alpha$、外层 Krylov、移位求解容差 | 预条件聚集与稳定性   | $\alpha$ 过小放大舍入，过大削弱近似 |
 
-公开的 [ActaPinT-Python](https://github.com/freezeng123456/ActaPinT-Python) 最新提交已经把 Section 3 的 15 张数值图、3 张计算式示意图和 Tables 3.1–3.2 全部接入独立入口，并保存 SVG、PNG 与 JSON。SWR、PIDC/RIDC、ParaExp、直接 ParaDiag、BVM/NKA、ParaDiag II 与波动区域分解不再只是迁移清单。需要保留的例外是 Figure 3.14：平均 Jacobian 曲线可匹配，$\nu=0.02$ 时论文给出的两条 nearest-Kronecker 加速曲线仍无法由所述权重恢复。逐项证据和当前测试状态见 [[computational-mathematics/knowledge-notes/time-parallelization/reproduction-audit-2026-08-24|全文实验复现审计]]。
+公开的 [ActaPinT-Python](https://github.com/freezeng123456/ActaPinT-Python) 最新提交已经把 Section 3 的 15 张数值图、3 张计算式示意图和 Tables 3.1–3.2 全部接入独立入口，并保存 SVG、PNG 与 JSON。SWR、PIDC/RIDC、ParaExp、直接 ParaDiag、BVM/NKA、ParaDiag II 与波动区域分解不再只是迁移清单。需要保留的例外是 Figure 3.14：平均 Jacobian 曲线可匹配，$\nu=0.02$ 时论文给出的两条 nearest-Kronecker 加速曲线仍无法由所述权重恢复。逐项核对见[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-audit-2026-08-24|8 月复现审计]]，后续的[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA 对照与 MPI 计时]]进一步区分了初值和权重的作用。
 
 ## 原文覆盖核对
 
