@@ -9,7 +9,7 @@ tags:
   - Monte-Carlo
 ---
 
-Repository: [freezeng123456/RSSE](https://github.com/freezeng123456/RSSE)
+[Variance Stable Gaussian Smoothing Estimator for Arbitrary High-order Derivatives](https://arxiv.org/abs/2611.19909) · arXiv:2611.19909v1 · November 15, 2026
 
 ## Problem
 
@@ -25,9 +25,9 @@ $$
 x+t\omega^j\xi,\qquad j=0,\ldots,N-1,
 $$
 
-and combine the values with weights $\omega^{-jp}$. The discrete rotational symmetry acts as a Taylor-mode filter: it preserves the target mode of order $p$ and cancels all lower-order modes.
+and subtract $u(x)$ from each value before applying the weights $\omega^{-jp}$. This centering matters when $N=p$. All the weights then equal one, so the constant term would survive the average. For $N\ge p$, the weighted increments cancel orders 1 through $p-1$ and retain order $p$.
 
-The principal result has the form
+Under local analyticity and the bounded measurable extension in Assumption 4, [Theorem 5](https://arxiv.org/html/2611.19909v1#Thmtheorem5) gives
 
 $$
 \mathbb E[\mathcal E_{\alpha,t,N}u]
@@ -43,13 +43,25 @@ where the leading variance $V_\alpha(u)$ is independent of $t$. The distinction 
 1. Fix a target multi-index $\alpha$, set $p=|\alpha|$, and choose $N\ge p$.
 2. Draw $\xi\sim\mathcal N(0,I)$ for each Monte Carlo sample.
 3. Evaluate the network at the $N$ rotationally symmetric complex phases.
-4. Apply the roots-of-unity weights that extract the target Taylor mode.
+4. Average the increments $u(x+t\omega^j\xi)-u(x)$ with weights $\omega^{-jp}$ and divide by $t^p$.
 5. Multiply by the multivariate Hermite weight and average over samples.
 6. Insert the estimator into the PINN residual, together with an exact boundary parameterization or a Leibniz expansion when required.
 
-## Selected results
+## Results in the November preprint
 
-RSSE was evaluated on triharmonic and biharmonic problems in dimensions $d=20,50,100$, and on a sixth-order nonlinear Cahn-Hilliard problem in dimensions $d=5,10,20$. Under the reported protocols, it attained lower relative $L^2$ errors than the tuned antithetic baseline in each of these settings.
+[Table 2](https://arxiv.org/html/2611.19909v1#S5.T2) covers nine polyharmonic problems ($\Delta^k$, $k=2,3,4$). [Table 3](https://arxiv.org/html/2611.19909v1#S5.T3) covers six fourth- and sixth-order Cahn–Hilliard problems. Both studies use $d=5,10,20$, a 1,200-second training budget and five seeds. Each stochastic method uses the bandwidth that minimizes its mean final relative $L^2$ error on the validation set.
+
+RSSE had the lowest mean error among the methods that completed each of the 15 comparisons. AutoDiff ran out of memory for $k=4$ in 20 dimensions. The following three rows show the biharmonic case ($k=2$).
+
+| Dimension |     RSSE | Antithetic | AutoDiff |
+| --------: | -------: | ---------: | -------: |
+|         5 | 0.005765 |    0.02553 |  0.09579 |
+|        10 | 0.004285 |    0.05403 |  0.04391 |
+|        20 |  0.01178 |    0.03715 |  0.04876 |
+
+### Earlier experimental results
+
+RSSE was evaluated on triharmonic and biharmonic problems in dimensions $d=20,50,100$, and on a sixth-order nonlinear Cahn-Hilliard problem in dimensions $d=5,10,20$. Under this earlier protocol, it attained lower relative $L^2$ errors than the tuned antithetic baseline in each of these settings.
 
 For the biharmonic experiments, the mean relative errors of RSSE were approximately
 $1.10\times10^{-2}$, $7.17\times10^{-3}$, and $4.29\times10^{-3}$ for the three dimensions. The corresponding baseline errors were approximately
@@ -59,7 +71,6 @@ $1.55\times10^{-2}$, $9.83\times10^{-3}$, and $7.35\times10^{-3}$.
 
 ## Scope
 
-- This note does not disclose the complete weight construction, the proofs, or implementation-specific optimizations.
 - The analysis assumes an analytic continuation of the network to a complex neighborhood. Implementations therefore use an entire activation function.
 - Complex evaluation increases the cost of one forward pass. The observed benefit arises from variance control and a wider usable bandwidth range, not from a universal reduction in wall-clock time.
 - The empirical comparison concerns the stated PDEs, architectures, and sampling budgets. It does not establish superiority for arbitrary differential operators or neural networks.

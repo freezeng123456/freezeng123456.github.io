@@ -9,10 +9,8 @@ tags:
   - AAAI
 ---
 
-Project: [freezeng123456/MCoTTA](https://github.com/freezeng123456/MCoTTA)
-
-> [!info] Result snapshot
-> This page reflects the repository state on July 31, 2026. The previously omitted ViT-B/16 seed-3 and CIFAR-100-C 10-cycle experiment branches have been merged into the main branch. The public account retains the methodological insight, algorithmic structure, and verifiable results without exposing all implementation details of the paper.
+> [!info] Results as of July 31, 2026
+> This snapshot includes the ViT-B/16 run with seed 3 and the ten-cycle CIFAR-100-C experiment. The project repository was unavailable to signed-out readers on December 12, 2026.
 
 ## Research Question
 
