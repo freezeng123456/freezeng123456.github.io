@@ -28,9 +28,9 @@ This is not a chronological blog. It is a growing knowledge base in which each t
 > [!tip] Suggested route
 > For a first visit, start with the [[en/computational-mathematics/knowledge-notes/time-parallelization/index\|time-parallelization method map]], then read [[en/recommender-systems/long-sequence-modeling\|long-sequence modeling for recommender systems]]. The former shows how mathematical theory is organized; the latter places algorithmic routes, engineering budgets, and experimental evidence in one framework.
 
-## Current Status
+## Recent updates
 
-- Computational Mathematics: research and knowledge notes use separate directories; the time-parallelization notes and their numerical evidence follow an academic presentation.
-- Time parallelization: all formal Python result artifacts are assigned to the corresponding Acta Numerica chapter.
+- New results for [[en/computational-mathematics/research/rsse|RSSE]] and [[en/computational-mathematics/research/apolarity|WDD]] cover estimator variance and training time for PDE solvers.
+- The [[en/computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA controls and MPI timings]] compare 16-rank STMG with sequential stepping on 512 time slabs. The solve took 29.108 seconds, a 7.29× speedup. The large NKA gain in Figure 3.14 remains unexplained.
 - Machine Learning: the minimal MCoTTA algorithmic change and its experimental limits are documented, together with visual notes on efficient LLM inference and GPU execution.
-- Recommender Systems: a bilingual map of long-sequence methods now includes a hybrid architecture, parameter reference, and selection framework. The OneRec loop connecting data, training, semantic IDs, online retrieval, parameters, and reliability remains documented for internal review, after which it should be migrated or closed.
+- The [[en/recommender-systems/gflowgr/index|GFlowGR notes]] connect a two-item example to flow balance, the authors’ benchmarks and the released code.

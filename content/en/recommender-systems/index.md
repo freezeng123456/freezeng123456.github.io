@@ -12,6 +12,7 @@ This section has two layers. Knowledge notes establish design frameworks for rec
 ## Knowledge Notes
 
 - [[en/recommender-systems/long-sequence-modeling\|Long-Sequence Modeling for Recommender Systems: Methods and Design Choices]] explains how retrieval, compression, hierarchy, sparse interaction, and linear models trade information fidelity against latency and memory. It also provides a parameter reference, an experimental plan, and an engineering review checklist.
+- [[en/recommender-systems/gflowgr/index|GFlowGR training and implementation]] follows one history through multiple item trajectories, then compares the paper with the released training script.
 
 ## Production Study
 

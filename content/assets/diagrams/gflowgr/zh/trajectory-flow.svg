@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="794" height="462" viewBox="0 0 794 462" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">共同前缀之后，两个商品怎样分配概率？</title>
+  <desc id="diagram-desc">示例只含两个商品。到达平衡时，生成概率之比等于终点奖励之比。</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset=".55" stop-color="#f9fbff"/>
+      <stop offset="1" stop-color="#f3faf8"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#9fb0c2" opacity=".18"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#183153" flood-opacity=".10"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 2 1.5 L 10 6 L 2 10.5" fill="none" stroke="#b8c4d2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 2 1.5 L 10 6 L 2 10.5" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 2 1.5 L 10 6 L 2 10.5" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowIndigo" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 2 1.5 L 10 6 L 2 10.5" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 2 1.5 L 10 6 L 2 10.5" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowRose" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 2 1.5 L 10 6 L 2 10.5" fill="none" stroke="#dc4c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 2 1.5 L 10 6 L 2 10.5" fill="none" stroke="#16865b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="8" y="8" width="778" height="446" rx="34" fill="url(#paper)" stroke="#d9e2ec" stroke-width="1.5"/>
+  <rect x="8" y="8" width="778" height="446" rx="34" fill="url(#dots)"/>
+  <g>
+    <rect x="54" y="42" width="118" height="32" rx="16" fill="#dff6f1" stroke="#0f766e" stroke-opacity=".28"/>
+    <text x="113" y="62.76" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f766e" opacity="1"><tspan x="113" dy="0">GFLOWGR</tspan></text>
+  </g>
+  <text x="54" y="112" text-anchor="start" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="32" font-weight="800" fill="#14213d" opacity="1"><tspan x="54" dy="0">共同前缀之后，两个商品怎样分配概率？</tspan></text>
+  <text x="54" y="146" text-anchor="start" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="16" font-weight="500" fill="#5e6b7f" opacity="1"><tspan x="54" dy="0">示例只含两个商品。到达平衡时，生成概率之比等于终点奖励之比。</tspan></text>
+  <text x="204" y="209" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="20" font-weight="600" fill="#5e6b7f" opacity="1"><tspan x="204" dy="0">共同前缀</tspan></text>
+<text x="490" y="209" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="20" font-weight="600" fill="#5e6b7f" opacity="1"><tspan x="490" dy="0">末位标识</tspan></text>
+<text x="659" y="209" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="20" font-weight="600" fill="#5e6b7f" opacity="1"><tspan x="659" dy="0">终点奖励</tspan></text>
+
+    <rect x="64" y="273" width="100" height="62" rx="16" fill="#edf2f7" stroke="#14213d" stroke-width="1.5"/>
+    <text x="114" y="313" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="26" font-weight="700" fill="#14213d" opacity="1"><tspan x="114" dy="0">A</tspan></text>
+<g class="flow-connector" opacity="1">
+    <path d="M 172 304 L 230 304" fill="none" stroke="#ffffff" stroke-opacity=".88" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 172 304 L 230 304" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBlue)" />
+  </g>
+
+    <rect x="240" y="273" width="100" height="62" rx="16" fill="#edf2f7" stroke="#14213d" stroke-width="1.5"/>
+    <text x="290" y="313" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="26" font-weight="700" fill="#14213d" opacity="1"><tspan x="290" dy="0">B</tspan></text>
+<g class="flow-connector" opacity="1">
+    <path d="M340 304 C390 304 370 257 425 257" fill="none" stroke="#ffffff" stroke-opacity=".88" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M340 304 C390 304 370 257 425 257" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowTeal)" />
+  </g>
+    <rect x="440" y="226" width="100" height="62" rx="16" fill="#dff6f1" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="490" y="266" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="26" font-weight="700" fill="#0f766e" opacity="1"><tspan x="490" dy="0">C</tspan></text><text x="659" y="265" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="25" font-weight="700" fill="#0f766e" opacity="1"><tspan x="659" dy="0">R = 3</tspan></text>
+<g class="flow-connector" opacity="1">
+    <path d="M340 304 C390 304 370 351 425 351" fill="none" stroke="#ffffff" stroke-opacity=".88" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M340 304 C390 304 370 351 425 351" fill="none" stroke="#4f46e5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowIndigo)" />
+  </g>
+    <rect x="440" y="320" width="100" height="62" rx="16" fill="#eeecff" stroke="#4f46e5" stroke-width="1.5"/>
+    <text x="490" y="360" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="26" font-weight="700" fill="#4f46e5" opacity="1"><tspan x="490" dy="0">D</tspan></text><text x="659" y="359" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="25" font-weight="700" fill="#4f46e5" opacity="1"><tspan x="659" dy="0">R = 1</tspan></text>
+<text x="397" y="425" text-anchor="middle" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="24" font-weight="700" fill="#14213d" opacity="1"><tspan x="397" dy="0">P(A, B, C)  /  P(A, B, D)  =  3  /  1</tspan></text>
+</svg>

@@ -3975,7 +3975,41 @@ function stmgSolveTimes(lang) {
   })
 }
 
+function gflowgrTrajectoryFlow(lang) {
+  const zh = lang === "zh"
+  const node = (x, y, token, bg, stroke) => `
+    <rect x="${x - 50}" y="${y - 31}" width="100" height="62" rx="16" fill="${bg}" stroke="${stroke}" stroke-width="1.5"/>
+    ${textBlock(x, y + 9, [token], { size: 26, weight: 700, fill: stroke })}`
+  const target = (y, end, reward, color, bg) =>
+    [
+      pathArrow(`M340 304 C390 304 370 ${y} 425 ${y}`, { color }),
+      node(490, y, end, bg, color),
+      textBlock(659, y + 8, [`R = ${reward}`], { size: 25, weight: 700, fill: color }),
+    ].join("")
+  return frame({
+    width: 794,
+    height: 462,
+    kicker: "GFLOWGR",
+    title: zh ? "共同前缀之后，两个商品怎样分配概率？" : "Two items share a prefix. What changes?",
+    subtitle: zh
+      ? "示例只含两个商品。到达平衡时，生成概率之比等于终点奖励之比。"
+      : "Two-item example · At balance the odds equal the ratio of terminal rewards.",
+    body: [
+      textBlock(204, 209, [zh ? "共同前缀" : "Shared prefix"], { size: 20, fill: C.muted }),
+      textBlock(490, 209, [zh ? "末位标识" : "Last token"], { size: 20, fill: C.muted }),
+      textBlock(659, 209, [zh ? "终点奖励" : "Reward"], { size: 20, fill: C.muted }),
+      node(114, 304, "A", C.slateSoft, C.ink),
+      lineArrow(172, 304, 230, 304, { color: C.blue }),
+      node(290, 304, "B", C.slateSoft, C.ink),
+      target(257, "C", 3, C.teal, C.tealSoft),
+      target(351, "D", 1, C.indigo, C.indigoSoft),
+      textBlock(397, 425, ["P(A, B, C)  /  P(A, B, D)  =  3  /  1"], { size: 24, weight: 700 }),
+    ].join("\n"),
+  })
+}
+
 const diagrams = [
+  ["gflowgr", "trajectory-flow", gflowgrTrajectoryFlow],
   ["ml-inference", "serving-loop", servingLoop],
   ["ml-inference", "paged-kv-cache", pagedKv],
   ["ml-inference", "sampling-pipeline", sampling],

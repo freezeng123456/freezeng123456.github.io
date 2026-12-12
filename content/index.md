@@ -28,9 +28,9 @@ tags:
 > [!tip] 推荐阅读路径
 > 如果第一次来，可先看 [[computational-mathematics/knowledge-notes/time-parallelization/index\|时间并行方法地图]]，再看 [[推荐系统理论/长序列建模\|推荐系统长序列建模]]。前者展示如何组织数学理论，后者展示如何把算法路线、工程预算与实验验证放入同一套框架。
 
-## 当前建设状态
+## 近期更新
 
-- 计算数学：个人科研与知识整理已采用独立目录；时间并行笔记及其数值证据已按学术写作规范整理。
-- 时间并行：所有正式 Python 结果产物均已归入对应的 Acta Numerica 章节。
+- 计算数学补入 [[computational-mathematics/research/rsse|RSSE 预印本]]和 [[computational-mathematics/research/apolarity|WDD 的 PDE 实验]]，分别说明高阶导数估计的方差和求解器的训练耗时。
+- 时间并行新增[[computational-mathematics/knowledge-notes/time-parallelization/reproduction-progress-2026-11-11|NKA 对照与 MPI 计时]]。在 512 个时间片上，16 进程求解耗时 29.108 秒，较顺序时间推进快 7.29 倍。图 3.14 的 NKA 加速幅度仍未复现。
 - 机器学习：已整理 MCoTTA 的最小算法改动与实验边界，并新增高效 LLM 推理和 GPU 工作机制两篇可视化知识笔记。
-- 推荐系统：新增长序列建模的双语技术地图、混合架构、参数手册和选型框架；OneRec 已形成数据、训练、语义 ID、在线召回、参数与稳定性闭环，等待内部评审后迁移或关闭。
+- 推荐系统新增 [[推荐系统理论/GFlowGR/index|GFlowGR 专题]]，从两件商品的例子出发，对照论文损失、作者实验和发布代码。
